@@ -1,0 +1,59 @@
+{
+  "name": "mimir",
+  "version": "1.0.0",
+  "description": "A Production-Ready Algorithmic Trading Engine for the Indian Stock Market.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Scifi-ally/Mimir.git"
+  },
+  "author": "Scifi-ally",
+  "keywords": [
+    "trading",
+    "upstox",
+    "algorithmic-trading",
+    "nse",
+    "stock-market"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": ["frontend", "backend", "backend/db"],
+  "license": "MIT",
+  "scripts": {
+    "start": "bot.bat start",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "typecheck": "npm --prefix backend run typecheck",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:ui": "npm --prefix frontend run test:ui",
+    "dev": "bot.bat start",
+    "dev:live": "npm run dev:backend & npm run dev:frontend",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "setup:db": "npm --prefix backend run setup:db && npm --prefix backend run setup:tables",
+    "restart": "bot.bat restart",
+    "status": "bot.bat status",
+    "web": "bot.bat web",
+    "trade:start": "bot.bat start",
+    "trade:stop": "bot.bat stop",
+    "trade:status": "bot.bat status",
+    "bot:start": "bot.bat start",
+    "bot:stop": "bot.bat stop",
+    "bot:status": "bot.bat status",
+    "stop:servers": "bot.bat stop",
+    "stop": "bot.bat stop",
+    "build:prod": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "desktop": "npm --prefix frontend run tauri:dev",
+    "desktop:dev": "npm --prefix frontend run tauri:dev",
+    "desktop:build": "npm --prefix frontend run tauri:build",
+    "tauri:dev": "npm --prefix frontend run tauri:dev",
+    "mimir": "powershell -ExecutionPolicy Bypass -File bin/mimir.ps1",
+    "start:prod": "docker-compose up --build -d"
+  },
+  "private": true,
+  "devDependencies": {
+    "typescript": "~5.9.2",
+    "prettier": "^3.8.1"
+  }
+}

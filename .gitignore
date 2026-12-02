@@ -1,0 +1,97 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database
+/drizzle/
+
+# Compiled JS artifacts (alongside TS source)
+backend/src/**/*.js
+
+# Build outputs
+backend/dist/
+frontend/dist/
+
+# Temporary files
+*.tmp
+.cache/
+
+# Portable environment
+.portable/
+.codex-logs/
+*.pid
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Internal scripts
+scripts/*.generated.*
+dev-notes/
+
+# Generated and test artifacts
+backend/eslint_backend.json
+frontend/eslint_frontend.json
+frontend/playwright-report/
+frontend/test-results/
+backend/NSE.json.gz
+backend/complete.csv.gz
+
+# AI Agent Configuration
+.agents/
+backend/mimir.db
+
+# Upstox saved browser session (cookies) for fast re-auth
+backend/.upstox_session.json
+.upstox_session.json
+
+# Sweep/AI Temp Files
+.sweep_out/
+.sweep_tmp/
+.claude/
+
+# NOTE: an earlier revision of this file ended with NUL-corrupted entries that
+# decoded to `backend/ai_service/`, `backend/src/intelligence/` and
+# `backend/src/analysis/` �?" i.e. rules to ignore the core source trees. They are
+# deliberately NOT reinstated. Those directories must stay tracked, and those
+# garbled patterns matched nothing only because the NUL bytes made them invalid.
+
+# Runtime market data, not source. The tick feed appends a JSONL per session;
+# committing it would grow the repo without bound and adds nothing reviewable.
+backend/data/ticks/
+*.jsonl.tmp
+.upstox_session.json
+
+
+# Derived export used by scripts/sweep_geometry.ts - regenerated from the
+# candles table, not source. 8 MB of JSON does not belong in history.
+backend/data/candles_cache.json
+backend/data/strategy_lab/
+backend/data/exchange_archive/
+backend/data/factor_archive/
+
