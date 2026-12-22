@@ -33,7 +33,7 @@
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.8.3",
     "express": "^5",
-    "ioredis": "^5.11.1",
+    "ioredis": "^6.2.0",
     "msgpackr": "^2.0.4",
     "node-cron": "^4.2.1",
     "pg": "^8.20.0",
